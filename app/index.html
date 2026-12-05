@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f5f8b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mileage">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Mileage Tracker</title>
+</head>
+<body>
+  <!-- Day route screen -->
+  <main id="day" hidden>
+    <header class="bar">
+      <button id="prev" class="icon" aria-label="Previous day">‹</button>
+      <label class="date"><span id="dateLabel"></span><input id="date" type="date"></label>
+      <button id="next" class="icon" aria-label="Next day">›</button>
+      <button id="openSettings" class="icon" aria-label="Settings">⚙</button>
+    </header>
+
+    <section class="total">
+      <div id="total">0.0</div>
+      <div class="unit">miles today</div>
+    </section>
+
+    <ol id="route" class="route"></ol>
+
+    <form id="addForm" class="add" autocomplete="off">
+      <input id="siteInput" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Site #" aria-label="Site number">
+      <button type="submit">Add</button>
+    </form>
+    <p id="addMsg" class="msg" aria-live="polite"></p>
+
+    <div class="homeToggles">
+      <label><input type="checkbox" id="startHome"> Start at Home</label>
+      <label><input type="checkbox" id="endHome"> End at Home</label>
+    </div>
+  </main>
+
+  <!-- Setup / settings screen -->
+  <main id="settings" hidden>
+    <header class="bar">
+      <button id="closeSettings" class="icon" aria-label="Back">‹</button>
+      <h1>Settings</h1>
+    </header>
+
+    <section class="card">
+      <h2>Home</h2>
+      <p class="hint">Your home stays on this phone only. It is used to work out miles to and from Home.</p>
+      <p id="homeStatus" class="status"></p>
+      <button id="useLocation" class="wide">Use my current location (while at home)</button>
+      <p class="or">or</p>
+      <form id="homeForm" class="stack">
+        <input id="homeAddress" placeholder="Home address" autocomplete="street-address">
+        <button type="submit" class="wide">Look up address</button>
+      </form>
+      <p id="homeMsg" class="msg" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Backup</h2>
+      <p class="hint">Your trips live only on this phone. Save a backup now and then.</p>
+      <button id="backup" class="wide">Save backup file</button>
+      <label class="wide filebtn">Restore from backup<input id="restore" type="file" accept="application/json,.json"></label>
+      <p id="backupMsg" class="msg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
