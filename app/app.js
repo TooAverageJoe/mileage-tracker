@@ -91,6 +91,12 @@ function render() {
     ol.append(stopEl(p, day));
   });
 
+  if (!points.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'No stops yet. Type a site number to start the day.';
+    ol.append(li);
+  }
   $('total').textContent = total;
   $('total').title = missing ? `${missing} leg(s) missing` : '';
 }
