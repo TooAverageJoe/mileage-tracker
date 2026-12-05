@@ -58,7 +58,8 @@ function render() {
   const [y, m, d] = current.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
   $('dateLabel').textContent = (current === todayStr() ? 'Today · ' : '') +
-    dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric',
+      ...(y !== new Date().getFullYear() && { year: 'numeric' }) });
   $('date').value = current;
   $('startHome').checked = day.startHome;
   $('endHome').checked = day.endHome;

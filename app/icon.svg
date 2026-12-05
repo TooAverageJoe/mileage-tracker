@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1f5f8b"/>
-  <path d="M256 92c-66 0-120 52-120 117 0 88 120 211 120 211s120-123 120-211c0-65-54-117-120-117z" fill="#fff"/>
-  <circle cx="256" cy="208" r="46" fill="#1f5f8b"/>
+  <defs>
+    <pattern id="h" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="6" height="18" fill="#000" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#0d0f14"/>
+  <path d="M0 360 L512 300 L512 416 Q512 512 416 512 L96 512 Q0 512 0 416Z" fill="#23e6ff" opacity=".18"/>
+  <g transform="translate(14 14)">
+    <path d="M256 70c-72 0-130 57-130 127 0 96 130 229 130 229s130-133 130-229c0-70-58-127-130-127z" fill="#000"/>
+  </g>
+  <path d="M256 70c-72 0-130 57-130 127 0 96 130 229 130 229s130-133 130-229c0-70-58-127-130-127z" fill="#ffd400" stroke="#000" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M256 70c-72 0-130 57-130 127 0 96 130 229 130 229s130-133 130-229c0-70-58-127-130-127z" fill="url(#h)" clip-path="inset(55% 0 0 0)"/>
+  <circle cx="256" cy="196" r="50" fill="#0d0f14" stroke="#000" stroke-width="14"/>
+  <circle cx="256" cy="196" r="22" fill="#23e6ff"/>
 </svg>

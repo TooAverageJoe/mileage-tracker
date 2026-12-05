@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION when any app file changes.
-const VERSION = 'v5';
+const VERSION = 'v7';
 const FILES = ['./', 'index.html', 'app.js', 'sites.js', 'routing.js', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
