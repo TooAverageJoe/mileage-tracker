@@ -1,6 +1,8 @@
-// Builds data/distances.json: driving miles between every pair of sites.
-// Uses the free OSRM demo server (no key). Run: node tools/build-distances.mjs
+// Builds data/distances.json and app/sites.js: longest-route driving miles
+// between every pair of sites (see app/routing.js). No keys needed. Takes ~15 min.
+// Run: node tools/build-distances.mjs   (behind a proxy: NODE_USE_ENV_PROXY=1)
 import { readFileSync, writeFileSync } from 'node:fs';
+import { longestMatrix } from '../app/routing.js';
 
 const csv = readFileSync(new URL('../data/sites.csv', import.meta.url), 'utf8').trim().split('\n').slice(1);
 const sites = csv.map(line => {
@@ -8,16 +10,12 @@ const sites = csv.map(line => {
   return { site: cols[0], brand: cols[1], address: cols[2], city: cols[3], lat: +cols[4], lon: +cols[5] };
 });
 
-const coords = sites.map(s => `${s.lon},${s.lat}`).join(';');
-const res = await fetch(`https://router.project-osrm.org/table/v1/driving/${coords}?annotations=distance`);
-const body = await res.json();
-if (body.code !== 'Ok') throw new Error(JSON.stringify(body));
-
-const M_PER_MILE = 1609.344;
-const miles = body.distances.map(row => row.map(m => Math.round((m / M_PER_MILE) * 1000) / 1000));
+const miles = await longestMatrix(sites, sites, msg => console.log(msg));
+const missing = miles.flat().filter(v => v == null).length;
+if (missing) throw new Error(`${missing} legs could not be routed`);
 
 writeFileSync(new URL('../data/distances.json', import.meta.url), JSON.stringify({
-  source: 'OSRM (router.project-osrm.org), driving distance',
+  source: 'Longest of: Valhalla side streets (use_highways=0), Valhalla freeways (use_highways=1), OSRM fastest',
   built: new Date().toISOString().slice(0, 10),
   note: 'miles[i][j] = unrounded miles driving from sites[i] to sites[j]; the app rounds each leg up to a whole mile',
   sites: sites.map(s => s.site),

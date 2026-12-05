@@ -1,4 +1,5 @@
 import { SITES, MILES } from './sites.js';
+import { longestMatrix } from './routing.js';
 
 // ---------- storage (everything stays on this phone) ----------
 const KEY = 'mileage-tracker.v1';
@@ -83,7 +84,7 @@ function render() {
       } else {
         const mi = roundUp(raw);
         total += mi;
-        leg.textContent = `${mi} mi` + (raw > 0 ? ` (${raw.toFixed(2)} actual)` : '');
+        leg.textContent = `${mi} mi` + (raw > 0 ? ` (${raw.toFixed(2)} route)` : '');
       }
       ol.append(leg);
     }
@@ -193,17 +194,13 @@ function renderHome() {
 }
 
 async function setHome(lat, lon, label) {
-  msg('homeMsg', 'Working out miles from Home to all 49 sites…');
-  // One request: Home + all sites. Row 0 = from Home, column 0 = to Home.
-  const coords = [[lon, lat], ...SITES.map(s => [s.lon, s.lat])].map(c => c.join(',')).join(';');
-  const res = await fetch(`https://router.project-osrm.org/table/v1/driving/${coords}?annotations=distance`);
-  const body = await res.json();
-  if (body.code !== 'Ok') throw new Error(body.message || body.code);
-  const M = 1609.344, to = {}, from = {};
-  SITES.forEach((s, i) => {
-    to[s.site] = Math.round(body.distances[0][i + 1] / M * 1000) / 1000;
-    from[s.site] = Math.round(body.distances[i + 1][0] / M * 1000) / 1000;
-  });
+  msg('homeMsg', 'Working out the longest-route miles from Home to all 49 sites. This takes about a minute…');
+  const home = { lat, lon };
+  const log = t => msg('homeMsg', `Working out miles from Home… (${t})`);
+  const toRow = (await longestMatrix([home], SITES, log))[0];
+  const fromCol = (await longestMatrix(SITES, [home], log)).map(r => r[0]);
+  const to = {}, from = {};
+  SITES.forEach((s, i) => { to[s.site] = toRow[i]; from[s.site] = fromCol[i]; });
   state.home = { label, lat, lon, to, from };
   save();
   msg('homeMsg', 'Home saved. Miles to and from Home are stored on this phone.');

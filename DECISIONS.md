@@ -39,7 +39,16 @@ Each leg is rounded **up** to a whole mile, and the day's total is the sum of th
 
 The repo holds only the business site addresses, never Home. The app is deployed from `app/` by `.github/workflows/pages.yml`.
 
-**Route type (open)**
+**Route type**
 > "For mileage, I want the most miles as possible. This means we might need to use side streets instead of freeways for the legs"
+> "Yes continue with Valhalla. Yes I use side streets"
+> "This is strictly for number purposes, so for every trip we want to utilize the route that is the most mileage"
 
-Not built yet. Waiting on Joe to choose between side-street miles for every leg and shortest-route miles with a per-leg side-street switch.
+Each leg is measured three ways, and the **longest** is kept:
+1. Valhalla, preferring side streets (`use_highways=0`)
+2. Valhalla, preferring freeways (`use_highways=1`)
+3. OSRM fastest route
+
+Then the leg is rounded up to a whole mile. "Most mileage" is capped to routes a router would actually suggest; there is no true "longest" route, since any route can be made longer with detours. The app labels the total "route miles (longest route)". These numbers may not match the route actually driven.
+
+Answer 1 ("B") still holds: site-to-site miles are built into the app, and Home legs are looked up once on the phone using the same three-way method.

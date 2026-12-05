@@ -1,6 +1,6 @@
 // Offline cache. Bump VERSION when any app file changes.
-const VERSION = 'v1';
-const FILES = ['./', 'index.html', 'app.js', 'sites.js', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png'];
+const VERSION = 'v2';
+const FILES = ['./', 'index.html', 'app.js', 'sites.js', 'routing.js', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
