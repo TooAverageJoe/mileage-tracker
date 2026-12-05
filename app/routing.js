@@ -2,6 +2,9 @@
 // Joe: "for every trip we want to utilize the route that is the most mileage"
 // -> each leg is measured three ways and the longest is kept:
 //    Valhalla preferring side streets, Valhalla preferring freeways, OSRM fastest.
+// Joe chose "b": legs over 50 miles (by the fastest route) skip the side-street
+// option, which otherwise finds ~200-mile back-road detours to Arizona.
+export const LONG_LEG_MILES = 50;
 // Shared by the app (Home legs) and tools/build-distances.mjs (site legs).
 
 const VALHALLA = 'https://valhalla1.openstreetmap.de';
@@ -33,7 +36,7 @@ const postValhalla = (path, body) => getJson(`${VALHALLA}/${path}`, {
 const costing = useHighways => ({ costing: 'auto', costing_options: { auto: { use_highways: useHighways } }, units: 'miles' });
 
 // Valhalla, one leg. Used for legs too long for the bulk lookup.
-async function valhallaRoute(a, b, useHighways) {
+export async function valhallaRoute(a, b, useHighways) {
   const d = await postValhalla('route', { locations: [loc(a), loc(b)], ...costing(useHighways) });
   return round3(d.trip.summary.length);
 }
@@ -107,13 +110,12 @@ async function osrmMatrix(sources, targets) {
 
 // Longest of the three routes for every source -> target leg.
 export async function longestMatrix(sources, targets, log = () => {}) {
-  const runs = [
-    await valhallaMatrix(sources, targets, 0, log),
-    await valhallaMatrix(sources, targets, 1, log),
-    await osrmMatrix(sources, targets),
-  ];
+  const fastest = await osrmMatrix(sources, targets);
+  const sideStreets = await valhallaMatrix(sources, targets, 0, log);
+  const freeways = await valhallaMatrix(sources, targets, 1, log);
   return sources.map((_, i) => targets.map((_, j) => {
-    const vals = runs.map(r => r[i][j]).filter(v => v != null);
+    const long = fastest[i][j] != null && fastest[i][j] > LONG_LEG_MILES;
+    const vals = [fastest[i][j], freeways[i][j], long ? null : sideStreets[i][j]].filter(v => v != null);
     return vals.length ? Math.max(...vals) : null;
   }));
 }

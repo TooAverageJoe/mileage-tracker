@@ -49,6 +49,8 @@ Each leg is measured three ways, and the **longest** is kept:
 2. Valhalla, preferring freeways (`use_highways=1`)
 3. OSRM fastest route
 
+Exception, Joe chose "b": legs over 50 miles (by the fastest route) skip option 1. Without this, the side-street router sends Vegas ↔ Arizona legs on ~200-mile back-road detours instead of ~93 miles on US-95.
+
 Then the leg is rounded up to a whole mile. "Most mileage" is capped to routes a router would actually suggest; there is no true "longest" route, since any route can be made longer with detours. The app labels the total "route miles (longest route)". These numbers may not match the route actually driven.
 
 Answer 1 ("B") still holds: site-to-site miles are built into the app, and Home legs are looked up once on the phone using the same three-way method.

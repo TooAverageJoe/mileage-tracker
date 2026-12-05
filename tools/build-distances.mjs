@@ -15,7 +15,7 @@ const missing = miles.flat().filter(v => v == null).length;
 if (missing) throw new Error(`${missing} legs could not be routed`);
 
 writeFileSync(new URL('../data/distances.json', import.meta.url), JSON.stringify({
-  source: 'Longest of: Valhalla side streets (use_highways=0), Valhalla freeways (use_highways=1), OSRM fastest',
+  source: 'Longest of: Valhalla side streets (use_highways=0), Valhalla freeways (use_highways=1), OSRM fastest; legs over 50 mi (fastest) skip the side-street option',
   built: new Date().toISOString().slice(0, 10),
   note: 'miles[i][j] = unrounded miles driving from sites[i] to sites[j]; the app rounds each leg up to a whole mile',
   sites: sites.map(s => s.site),
