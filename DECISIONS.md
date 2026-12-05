@@ -18,7 +18,7 @@ The main screen is one day's route: type site numbers in driving order, see the 
 | # | Question | Joe | What it means in the app |
 |---|----------|-----|---------------------------|
 | 1 | How to work out driving miles | "B" | Site-to-site miles are worked out ahead of time (OSRM driving distance) and built into the app. Home legs are looked up once on the phone and saved there. |
-| 2 | Does each day start and/or end at Home | "yes" | Read as: each day starts **and** ends at Home. Both are on by default, with a per-day switch to turn either off. |
+| 2 | Does each day start and/or end at Home | "yes" | Each day starts **and** ends at Home (Joe confirmed this reading: "yes"). Both are on by default, with a per-day switch to turn either off. |
 | 3 | Same site twice in one day | "yes" | Allowed. |
 | 4 | Edit or reorder stops afterward | "yes" | Each stop can be moved up, moved down or removed. |
 | 5 | Weekly/monthly sums, export, reimbursement or taxes | "N/A" | Not built. The app shows the daily total only. |
@@ -27,9 +27,19 @@ The main screen is one day's route: type site numbers in driving order, see the 
 **Rounding**
 > "Also between each property, round up to the nearest mile when calculating."
 
-Each leg is rounded **up** to a whole mile, and the day's total is the sum of the rounded legs. Example: 9.04 mi counts as 10. A leg from a site to the same site counts as 0. The same rounding is applied to legs to and from Home.
+Each leg is rounded **up** to a whole mile, and the day's total is the sum of the rounded legs. Example: 9.04 mi counts as 10. A leg from a site to the same site counts as 0. The same rounding is applied to legs to and from Home (Joe confirmed: "yes").
 
 **Carried over from the project brief (not asked again)**
 - Phone first: a web app added to the home screen, works offline, plain static files.
 - Home address is never committed. The app asks for it on first launch and keeps it on the phone only.
 - Data stays on the phone. A backup file can be saved and restored from Settings.
+
+**Hosting**
+> "3 a": make the repo public and host on GitHub Pages.
+
+The repo holds only the business site addresses, never Home. The app is deployed from `app/` by `.github/workflows/pages.yml`.
+
+**Route type (open)**
+> "For mileage, I want the most miles as possible. This means we might need to use side streets instead of freeways for the legs"
+
+Not built yet. Waiting on Joe to choose between side-street miles for every leg and shortest-route miles with a per-leg side-street switch.
